@@ -1,0 +1,44 @@
+<!-- HEADER -->
+<header class="flex items-center justify-between bg-gray-900 text-white px-6 py-4 shadow-md">
+  <img src="/img/logo.png" alt="Kobbox Technologies" class="h-10">
+
+  <div class="flex items-center gap-3">
+    <button 
+      class="cerrar-sesion px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 transition"
+      id="button-logout"
+    >
+      Cerrar sesión
+    </button>
+  </div>
+</header>
+
+<!-- MAIN MENU -->
+<main class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
+  
+  <!-- Card -->
+  <div 
+    class="cursor-pointer bg-white shadow-md rounded-xl overflow-hidden hover:shadow-xl transition group card"
+    data-route="/users"
+  >
+    <img src="img/Usuarios.jpg" alt="Usuarios" class="w-full h-48 object-cover group-hover:scale-105 transition">
+    <p class="text-center font-semibold py-3 bg-gray-100 group-hover:bg-gray-200 transition">Usuarios</p>
+  </div>
+
+  <!-- Card -->
+  <div 
+    class="cursor-pointer bg-white shadow-md rounded-xl overflow-hidden hover:shadow-xl transition group card"
+    data-route="/dashboard"
+  >
+    <img src="img/Productos.jpg" alt="Dashboard" class="w-full h-48 object-cover group-hover:scale-105 transition">
+    <p class="text-center font-semibold py-3 bg-gray-100 group-hover:bg-gray-200 transition">Dashboard</p>
+  </div>
+
+  <!-- Card -->
+  <div 
+    class="cursor-pointer bg-white shadow-md rounded-xl overflow-hidden hover:shadow-xl transition group sm:col-span-2 card"
+    data-route="/about"
+  >
+    <img src="img/Configuracion.jpg" alt="Configuración" class="w-full h-48 object-cover group-hover:scale-105 transition">
+    <p class="text-center font-semibold py-3 bg-gray-100 group-hover:bg-gray-200 transition">Acerca de</p>
+  </div>
+</main>

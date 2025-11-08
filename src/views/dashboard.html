@@ -1,0 +1,228 @@
+<!-- taurus.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión Taurus</title>
+  <script type="module" defer src="/js/taurus.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+    <body class="bg-gray-100 min-h-screen text-gray-800">
+
+    <header class="flex items-center justify-between bg-gray-900 text-white px-6 py-4 shadow-md">
+        <div class="flex items-center gap-4">
+        <img src="/img/logo.png" class="h-10" alt="Logo">
+        <h1 class="text-lg font-semibold">Gestión: Taurus</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+        <input id="globalSearch" type="text" placeholder="Buscar por Modelo / Número de serie / Responsable..."
+            class="px-3 py-2 rounded bg-gray-800 text-sm focus:outline-none focus:ring focus:ring-blue-500" />
+        <button id="button-return-menu" class="px-4 py-2 bg-yellow-400 text-gray-900 rounded-lg hover:bg-yellow-300 transition">
+            Ir al menú
+        </button>
+        <button id="btnAddTaurus" class="bg-blue-600 px-4 py-2 rounded hover:bg-blue-700">Agregar Taurus</button>
+        <button id="logoutBtn" class="px-4 py-2 bg-red-600 rounded hover:bg-red-500">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="p-6">
+        <!-- filtros -->
+        <section class="bg-white rounded shadow p-4 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+            <label class="block text-sm font-medium">Modelo</label>
+            <select id="filterModelo" class="w-full border rounded px-3 py-2">
+                <option value="">-- Todos --</option>
+                <option value="TB2">TB2</option>
+                <option value="TB40">TB40</option>
+                <option value="TB60">TB60</option>
+                <option value="TB80">TB80</option>
+            </select>
+            </div>
+
+            <div>
+            <label class="block text-sm font-medium">Estatus</label>
+            <select id="filterEstatus" class="w-full border rounded px-3 py-2">
+                <option value="">-- Todos --</option>
+                <option value="Almacen">Almacen</option>
+                <option value="Renta">Renta</option>
+                <option value="Prestamos">Prestamos</option>
+                <option value="Venta">Venta</option>
+                <option value="Demos">Demos</option>
+                <option value="Pruebas">Pruebas</option>
+            </select>
+            </div>
+
+            <div>
+            <label class="block text-sm font-medium">Responsable</label>
+            <input id="filterResponsable" class="w-full border rounded px-3 py-2" placeholder="Texto libre">
+            </div>
+
+            <div>
+            <label class="block text-sm font-medium">Anclado</label>
+            <select id="filterAnclado" class="w-full border rounded px-3 py-2">
+                <option value="">-- Todos --</option>
+                <option value="true">Sí</option>
+                <option value="false">No</option>
+            </select>
+            </div>
+
+            <div>
+            <label class="block text-sm font-medium">4G</label>
+            <select id="filterCuatroG" class="w-full border rounded px-3 py-2">
+                <option value="">-- Todos --</option>
+                <option value="true">Sí</option>
+                <option value="false">No</option>
+            </select>
+            </div>
+
+            <div class="flex gap-2">
+            <div class="flex-1">
+                <label class="block text-sm font-medium">Fecha Inicio (desde)</label>
+                <input id="filterFechaInicio" type="date" class="w-full border rounded px-3 py-2">
+            </div>
+            <div class="flex-1">
+                <label class="block text-sm font-medium">Fecha Final (hasta)</label>
+                <input id="filterFechaFinal" type="date" class="w-full border rounded px-3 py-2">
+            </div>
+            </div>
+        </div>
+
+        <div class="mt-4 flex items-center gap-3">
+            <button id="btnApplyFilters" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Aplicar</button>
+            <button id="btnResetFilters" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">Reset</button>
+            <div class="ml-auto text-sm text-gray-600" id="resultsInfo"></div>
+        </div>
+        </section>
+
+        <!-- tabla -->
+        <section class="overflow-x-auto bg-white rounded shadow">
+        <table class="min-w-full">
+            <thead class="bg-gray-100">
+            <tr>
+                <th class="px-4 py-2 text-left">ID</th>
+                <th class="px-4 py-2 text-left">Modelo</th>
+                <th class="px-4 py-2 text-left">Número Serie</th>
+                <th class="px-4 py-2 text-left">Estatus</th>
+                <th class="px-4 py-2 text-left">Anclado</th>
+                <th class="px-4 py-2 text-left">4G</th>
+                <th class="px-4 py-2 text-left">Fecha Inicio</th>
+                <th class="px-4 py-2 text-left">Responsable</th>
+                <th class="px-4 py-2 text-left">Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="taurusTableBody" class="text-gray-700"></tbody>
+        </table>
+        </section>
+
+        <!-- paginación -->
+        <nav class="mt-4 flex items-center justify-between">
+        <div id="paginationInfo" class="text-sm text-gray-600"></div>
+        <div class="flex items-center gap-2">
+            <button id="prevPage" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Anterior</button>
+            <span id="currentPage" class="px-3"></span>
+            <button id="nextPage" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Siguiente</button>
+            <select id="pageSize" class="ml-3 border rounded px-2 py-1">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            </select>
+        </div>
+        </nav>
+    </main>
+
+    <!-- Modal Add/Edit -->
+    <div id="modalTaurus" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTaurusTitle" class="text-xl font-semibold">Agregar Taurus</h3>
+                <button id="closeModalTaurus" class="text-gray-500 hover:text-gray-800">✕</button>
+            </div>
+
+            <form id="taurusForm" class="space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium">Modelo *</label>
+                        <select id="Modelo" class="w-full border rounded px-3 py-2" required>
+                        <option value="">-- Seleccione --</option>
+                        <option value="TB2">TB2</option>
+                        <option value="TB40">TB40</option>
+                        <option value="TB60">TB60</option>
+                        <option value="TB80">TB80</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium">Número Serie *</label>
+                        <input id="Numero_Serie" class="w-full border rounded px-3 py-2" required />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium">Estatus *</label>
+                        <select id="Estatus" class="w-full border rounded px-3 py-2" required>
+                        <option value="">-- Seleccione --</option>
+                        <option value="Almacen">Almacen</option>
+                        <option value="Renta">Renta</option>
+                        <option value="Prestamos">Prestamos</option>
+                        <option value="Venta">Venta</option>
+                        <option value="Demos">Demos</option>
+                        <option value="Pruebas">Pruebas</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input id="Disipacion" type="checkbox" />
+                        <label for="Disipacion" class="text-sm">Disipacion</label>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input id="Cuatro_G" type="checkbox" />
+                        <label for="Cuatro_G" class="text-sm">4G</label>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input id="Anclado" type="checkbox" />
+                        <label for="Anclado" class="text-sm">Anclado</label>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input id="Actualizado" type="checkbox" />
+                        <label for="Actualizado" class="text-sm">Actualizado</label>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input id="Contenido_Actualizado" type="checkbox" />
+                        <label for="Contenido_Actualizado" class="text-sm">Contenido Actualizado</label>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium">Fecha Inicio *</label>
+                        <input id="Fecha_Inicio" type="date" class="w-full border rounded px-3 py-2" required />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium">Fecha Final</label>
+                        <input id="Fecha_Final" type="date" class="w-full border rounded px-3 py-2" />
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium">Responsable *</label>
+                        <input id="Responsable" class="w-full border rounded px-3 py-2" required />
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" id="cancelTaurus" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Cancelar</button>
+                    <button type="submit" id="saveTaurus" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- simple toast container -->
+    <div id="toastRoot" class="fixed bottom-5 right-5 z-50"></div>
+
+    </body>
+</html>

@@ -1,0 +1,83 @@
+<div class="bg-gray-100 min-h-screen">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between bg-gray-900 text-white px-6 py-4 shadow-md">
+        <div class="flex items-center gap-4">
+            <img src="/img/logo.png" class="h-10" alt="Kobbox Technologies">
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="button-return-menu" class="px-4 py-2 bg-yellow-400 text-gray-900 rounded-lg hover:bg-yellow-300 transition">
+                Ir al menú
+            </button>
+            <button
+                class="cerrar-sesion px-4 py-2 bg-red-600 rounded-lg hover:bg-red-500 transition"
+                id="button-logout"
+            >
+                Cerrar sesión
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <section class="p-6">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">Gestión de Usuarios</h1>
+            <button id="btnAgregarUsuario" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow">
+            Agregar Usuario
+            </button>
+        </div>
+
+        <div class="overflow-x-auto shadow-lg rounded-lg">
+            <table class="min-w-full bg-white">
+            <thead class="bg-gray-200 text-gray-700">
+                <tr>
+                <th class="px-4 py-2 text-left">ID</th>
+                <th class="px-4 py-2 text-left">Usuario</th>
+                <th class="px-4 py-2 text-left">Correo</th>
+                <th class="px-4 py-2 text-left">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody" class="text-gray-600"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modalUsuario" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg shadow-xl w-full max-w-sm">
+            <h3 class="text-xl font-semibold mb-4" id="modalTitulo">Agregar Usuario</h3>
+            
+            <form id="formUsuario" class="space-y-4">
+
+                <input id="username" type="text" placeholder="Nombre de usuario"
+                    class="w-full border rounded px-3 py-2" required>
+
+                <input id="email" type="email" placeholder="Correo electrónico"
+                    class="w-full border rounded px-3 py-2" required>
+
+                <input id="password" type="password" placeholder="Contraseña"
+                    class="w-full border rounded px-3 py-2" required>
+
+                <!-- Nuevo Select para Rol ✅ -->
+                <label class="block text-gray-800 font-medium">Rol</label>
+                <select id="role" class="w-full border rounded px-3 py-2" required>
+                    <option value="">Seleccione un rol</option>
+                </select>
+
+                <div class="flex justify-between pt-3">
+                    <button type="button" id="btnCancelar"
+                        class="px-4 py-2 bg-gray-400 hover:bg-gray-500 rounded text-white">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded text-white">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

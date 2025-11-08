@@ -1,0 +1,12 @@
+html, body {
+  height: 100%;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* Transiciones globales opcionales */
+* {
+  transition: background-color 0.2s, color 0.2s;
+}

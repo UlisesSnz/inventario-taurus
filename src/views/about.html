@@ -1,0 +1,75 @@
+<div class="bg-gray-100 min-h-screen">
+    <header class="flex items-center justify-between bg-gray-900 text-white px-6 py-4 shadow-md">
+        <div class="flex items-center gap-4">
+            <img src="/img/logo.png" class="h-10" alt="Kobbox Technologies">
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="button-return-menu" class="px-4 py-2 bg-yellow-400 text-gray-900 rounded-lg hover:bg-yellow-300 transition">
+                Ir al menú
+            </button>
+            <button
+                class="cerrar-sesion px-4 py-2 bg-red-600 rounded-lg hover:bg-red-500 transition"
+                id="button-logout"
+            >
+                Cerrar sesión
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="max-w-4xl mx-auto mt-12 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 border border-gray-200 dark:border-gray-700">
+        <h1 class="text-3xl font-bold border-b border-gray-300 dark:border-gray-700 pb-3 mb-6">
+            Información del Sistema
+        </h1>
+
+        <section>
+            <h2 class="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-4">
+                Configuración del Sistema
+            </h2>
+
+            <div class="space-y-4">
+                <div class="flex justify-between border-b pb-2 border-gray-200 dark:border-gray-700">
+                    <span class="font-medium">Versión del sistema:</span>
+                    <span class="text-gray-500 dark:text-gray-300">Taurus1.0</span>
+                </div>
+
+                <div class="flex justify-between border-b pb-2 border-gray-200 dark:border-gray-700">
+                    <span class="font-medium">Creador:</span>
+                    <span class="text-gray-500 dark:text-gray-300">Mariana Citlaly Jimenez Sanchez</span>
+                </div>
+
+                <div class="flex justify-between border-b pb-2 border-gray-200 dark:border-gray-700">
+                    <span class="font-medium">Fecha de creación:</span>
+                    <span class="text-gray-500 dark:text-gray-300">11/04/25</span>
+                </div>
+
+                <div class="flex justify-between border-b pb-2 border-gray-200 dark:border-gray-700">
+                    <span class="font-medium">Estatus del producto:</span>
+                    <span class="text-gray-500 dark:text-gray-300">Desarrollo</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8">
+                <div id="venta" class="estado-item bg-blue-600 text-white py-3 rounded-lg font-semibold text-center">
+                    <span class="estado-label">Ventas</span>
+                </div>
+                <div id="almacen" class="estado-item bg-gray-600 text-white py-3 rounded-lg font-semibold text-center">
+                    <span class="estado-label">En almacén</span>
+                </div>
+                <div id="renta" class="estado-item bg-green-600 text-white py-3 rounded-lg font-semibold text-center">
+                    <span class="estado-label">Rentado</span>
+                </div>
+                <div id="prestamos" class="estado-item bg-yellow-400 text-gray-900 py-3 rounded-lg font-semibold text-center">
+                    <span class="estado-label">Préstamos</span>
+                </div>
+                <div id="demos" class="estado-item bg-teal-500 text-white py-3 rounded-lg font-semibold text-center">
+                    <span class="estado-label">Demos</span>
+                </div>
+                <div id="pruebas" class="estado-item bg-red-600 text-white py-3 rounded-lg font-semibold text-center">
+                    <span class="estado-label">Pruebas</span>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
